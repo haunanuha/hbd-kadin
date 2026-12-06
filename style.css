@@ -1,0 +1,644 @@
+@font-face {
+    font-family: "ZT Formom";
+    src: url("ZTFormom.ttf") format("truetype");
+}
+/* =========================
+   RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   BACKGROUND DAN SCROLL
+========================= */
+
+html {
+    min-height: 100%;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-image: url("Main Background.png");
+
+    /* BACKGROUND PC */
+    background-size: 1080px auto;
+    background-position: top center;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+
+    min-height: calc(min(100vw, 1080px) * 5.082);
+    height: auto;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    font-family: "ZT Formom", sans-serif;
+}
+
+
+/* =========================
+   HALAMAN AWAL
+========================= */
+
+.container {
+    min-height: 160vh;
+    height: auto;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    color: #bcbaba;
+
+    padding: 20px;
+    padding-top: 1222px;
+    padding-bottom: 200px;
+
+    background: transparent;
+}
+
+
+/* =========================
+   JUDUL DAN PARAGRAF
+========================= */
+
+h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+
+/* =========================
+   BUTTON A, B, C - PC
+========================= */
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 28px;
+
+    position: relative;
+    top: 727px;
+}
+
+.buttons img {
+    width: 310px;
+    height: auto;
+
+    display: block;
+    cursor: pointer;
+
+    transition: transform 0.2s ease;
+}
+
+.buttons img:hover {
+    transform: scale(1.05);
+}
+
+
+/* =========================
+   POPUP FOTO A DAN B
+========================= */
+
+.popup {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    background: rgba(0, 0, 0, 0.85);
+
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.popup.aktif {
+    display: flex;
+}
+
+
+/* =========================
+   POPUP BUTTON A
+========================= */
+
+.popup-a {
+    justify-content: flex-start;
+
+    padding-top: 50px;
+    padding-bottom: 30px;
+}
+
+/* AREA FOTO YANG BISA DI-SCROLL */
+
+.isi-popup-a {
+    width: 100%;
+    max-width: 700px;
+
+    max-height: 75vh;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* FOTO BIRTHDAY LETTER */
+
+.foto-letter {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    object-fit: contain;
+}
+
+/* TOMBOL POPUP A */
+
+.popup-a .tombol-popup {
+    flex-shrink: 0;
+}
+
+
+/* =========================
+   GALERI FOTO BUTTON B
+   OVERLAPPING LAYOUT
+========================= */
+
+.galeri-foto {
+    position: relative;
+
+    width: 100%;
+    height: 650px;
+
+    display: block;
+}
+
+/* ATURAN DASAR FOTO BUTTON B */
+
+.galeri-foto .foto-popup {
+    position: absolute;
+
+    height: auto;
+    max-width: none;
+    max-height: none;
+
+    object-fit: contain;
+}
+
+
+/* =========================
+   FOTO SONG RECS
+========================= */
+
+.galeri-foto .foto-popup:nth-child(1) {
+    width: 500px;
+
+    top: 60px;
+    left: 25%;
+
+    z-index: 1;
+}
+
+
+/* =========================
+   FOTO IPOD
+========================= */
+
+.galeri-foto .foto-popup:nth-child(2) {
+    width: 250px;
+
+    top: 250px;
+    right: 32%;
+
+    z-index: 2;
+}
+
+
+/* =========================
+   FOTO EARPHONE
+========================= */
+
+.galeri-foto .foto-popup:nth-child(3) {
+    width: 250px;
+
+    top: 30px;
+    right: 35%;
+
+    z-index: 3;
+}
+
+
+/* =========================
+   UKURAN FOTO DASAR
+========================= */
+
+.foto-popup {
+    max-width: 90%;
+    max-height: 75vh;
+
+    width: auto;
+    height: auto;
+
+    object-fit: contain;
+}
+
+
+/* =========================
+   ANIMASI FOTO DARI KIRI
+========================= */
+
+.dari-kiri {
+    opacity: 0;
+    animation: masukKiri 1.2s ease-out forwards;
+}
+
+@keyframes masukKiri {
+
+    from {
+        transform: translateX(-100vw);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+}
+
+
+/* =========================
+   ANIMASI FOTO DARI KANAN
+========================= */
+
+.dari-kanan {
+    opacity: 0;
+    animation: masukKanan 1.2s ease-out forwards;
+}
+
+@keyframes masukKanan {
+
+    from {
+        transform: translateX(100vw);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+}
+
+
+/* =========================
+   TOMBOL MAU SIMPEN
+   DAN BALIK LAGI
+========================= */
+
+.tombol-popup {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.tombol-popup button {
+    padding: 12px 25px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: white;
+    color: black;
+
+    font-family: "ZT Formom", sans-serif;
+    font-size: 16px;
+
+    cursor: pointer;
+
+    transition: transform 0.2s ease;
+}
+
+.tombol-popup button:hover {
+    transform: scale(1.05);
+}
+
+
+/* =========================
+   TAMPILAN KHUSUS HP
+========================= */
+
+@media (max-width: 600px) {
+
+
+    /* BACKGROUND HP */
+
+    body {
+        background-size: 412px auto;
+        background-position: top center;
+    }
+
+
+    /* HALAMAN AWAL HP */
+
+    .container {
+    min-height: 0;
+    height: auto;
+
+    padding-top: 0px;
+    padding-bottom: 0px;
+    }
+
+
+    /* BUTTON A, B, C HP */
+
+   
+    .buttons {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 7px;
+
+        position: relative;
+        top: 0px;
+        transform: translateY(744px);
+    }
+    
+
+    .buttons img:nth-child(1) {
+        width: 119px;
+    }
+
+    .buttons img:nth-child(2) {
+        width: 119px;
+    }
+
+    .buttons img:nth-child(3) {
+        width: 119px;
+    }
+
+
+    /* JUDUL HP */
+
+    h1 {
+        font-size: 30px;
+    }
+
+    p {
+        font-size: 16px;
+    }
+
+
+    /* =========================
+       POPUP BUTTON A HP
+    ========================= */
+
+    .popup-a {
+        padding-top: 40px;
+    }
+
+    .isi-popup-a {
+        max-height: 75vh;
+    }
+
+
+    /* =========================
+       GALERI BUTTON B HP
+    ========================= */
+
+    .galeri-foto {
+        height: 500px;
+    }
+
+
+    /* SONG RECS HP */
+
+    .galeri-foto .foto-popup:nth-child(1) {
+        width: 280px;
+
+        top: 70px;
+        left: 2%;
+    }
+
+
+    /* IPOD HP */
+
+    .galeri-foto .foto-popup:nth-child(2) {
+        width: 155px;
+
+        top: 200px;
+        right: 0%;
+    }
+
+
+    /* EARPHONE HP */
+
+    .galeri-foto .foto-popup:nth-child(3) {
+        width: 180px;
+
+        top: 10px;
+        right: 5%;
+    }
+
+
+    /* UKURAN FOTO HP */
+
+    .foto-popup {
+        max-width: 95%;
+        max-height: 60vh;
+    }
+
+
+    /* TOMBOL POPUP HP */
+
+    .tombol-popup {
+        gap: 12px;
+    }
+
+    .tombol-popup button {
+        padding: 10px 18px;
+        font-size: 14px;
+    }
+
+}
+
+/* =========================
+   BUTTON C - BAGIAN PESAN
+========================= */
+
+#bagian-pesan {
+    width: 100%;
+    padding: 0px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+
+    font-family: "ZT Formom", sans-serif;
+    font-size: 16px;
+
+    position: relative;
+    top: 2020px;
+
+    gap: 5px;
+    background: transparent;
+}
+
+/* KOTAK FORM */
+
+#form-pesan {
+    width: 100%;
+    max-width: 700px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    padding: 5px;
+
+    font-family: "ZT Formom", sans-serif;
+    font-size: 16px;
+
+    background: transparent;
+    border-radius: 15px;
+}
+
+/* INPUT NAMA DAN PESAN */
+
+#form-pesan input,
+#form-pesan textarea {
+    width: 100%;
+    padding: 3px;
+
+    border: 1px solid #ccc;
+    border-radius: 8px;
+
+    font-family: "ZT Formom", sans-serif;
+    font-size: 16px;
+
+    background: #ebebeb;
+    color: black;
+}
+
+/* KOTAK PESAN */
+
+#form-pesan textarea {
+    min-height: 230px;
+    resize: vertical;
+}
+
+/* SEMUA TOMBOL */
+
+#form-pesan button,
+.tombol-kembali {
+    padding: 12px 25px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #ebebeb;
+    color: black;
+
+    font-family: "ZT Formom", sans-serif;
+    font-size: 16px;
+
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+#form-pesan button:hover,
+.tombol-kembali:hover {
+    transform: scale(1.05);
+}
+
+/* =========================
+   BAGIAN PESAN - HP
+========================= */
+
+@media (max-width: 600px) {
+
+    body {
+        background-size: 412px auto;
+        background-position: top center;
+        background-repeat: no-repeat;
+        background-attachment: scroll;
+    }
+
+    #bagian-pesan {
+        width: 100%;
+        max-width: 320px;
+        padding: 0px 10px;
+        margin: 0 auto;
+
+        transform: translateY(40px);
+
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+
+        font-family: "ZT Formom", sans-serif;
+        font-size: 16px;
+    }
+
+    #form-pesan {
+        padding: 5px;
+
+        font-family: "ZT Formom", sans-serif;
+        font-size: 16px;
+    }
+
+    #form-pesan textarea {
+        min-height: 90px;
+
+        font-family: "ZT Formom", sans-serif;
+        font-size: 16px;
+    }
+}
+
+/* PERBAIKAN JARAK ANTARA BUTTON DAN FORM - HP */
+@media (max-width: 600px) {
+
+    #halaman-awal {
+        min-height: 0 !important;
+        height: auto !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    #bagian-pesan {
+        margin-top: 0 !important;
+        transform: translateY(-725px);
+    }
+
+}

@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Website Saya</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         HALAMAN AWAL
+    ========================== -->
+
+    <div class="container" id="halaman-awal">
+
+        <div class="buttons">
+
+            <!-- BUTTON A -->
+            <img
+                src="Button a.png"
+                onclick="bukaFoto('foto-a')"
+                alt="Button A"
+            >
+
+            <!-- BUTTON B -->
+            <img
+                src="Button b.png"
+                onclick="bukaFoto('foto-b')"
+                alt="Button B"
+            >
+
+            <!-- BUTTON C -->
+            <img
+                src="Button c.png"
+                onclick="kePesan()"
+                alt="Button C"
+            >
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         POPUP BUTTON A
+    ========================== -->
+
+    <div id="foto-a" class="popup popup-a">
+
+        <!-- AREA FOTO YANG BISA DI-SCROLL -->
+        <div class="isi-popup-a">
+
+            <img
+                src="bday letter.png"
+                class="foto-letter"
+                alt="Birthday Letter"
+            >
+
+        </div>
+
+        <!-- TOMBOL POPUP A -->
+        <div class="tombol-popup">
+
+            <!-- DOWNLOAD -->
+            <a href="bday letter.png" download="bday letter.png">
+                <button type="button">
+                    Mau Simpen
+                </button>
+            </a>
+
+            <!-- KEMBALI -->
+            <button type="button" onclick="kembali()">
+                Balik Lagi
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         POPUP BUTTON B
+    ========================== -->
+
+    <div id="foto-b" class="popup">
+
+        <div class="galeri-foto">
+
+            <!-- FOTO SONG RECS -->
+            <img
+                src="song recs.png"
+                class="foto-popup dari-kiri"
+                alt="Song Recommendations"
+            >
+
+            <!-- FOTO IPOD -->
+            <img
+                src="ipod.png"
+                class="foto-popup dari-kanan"
+                alt="iPod"
+            >
+
+            <!-- FOTO EARPHONE -->
+            <img
+                src="earphone tr.png"
+                class="foto-popup dari-kanan"
+                alt="Transparent Earphone"
+            >
+
+        </div>
+
+
+        <!-- TOMBOL POPUP B -->
+        <div class="tombol-popup">
+
+            <!-- DOWNLOAD SONG RECS -->
+            <a href="song recs.png" download="song recs.png">
+                <button type="button">
+                    Mau Simpen
+                </button>
+            </a>
+
+            <!-- KEMBALI -->
+            <button type="button" onclick="kembali()">
+                Balik Lagi
+            </button>
+
+        </div>
+
+    </div>
+    <!-- =========================
+     BAGIAN PESAN BUTTON C
+========================= -->
+
+<section id="bagian-pesan">
+
+
+    <form id="form-pesan" onsubmit="kirimWhatsApp(event)">
+
+
+        <textarea
+            id="isi-pesan"
+            placeholder="kamu maunya apa?"
+            required
+        ></textarea>
+
+        <button type="submit">
+            Kasih Tau
+        </button>
+
+    </form>
+
+
+</section>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
